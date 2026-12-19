@@ -1,0 +1,1 @@
+export default { content: ['./index.html', './src/**/*.{js,jsx}'], theme: { extend: { colors: { navy: '#0F2347', 'navy-tint': '#1D3563', orange: '#F26B21', 'light-gray': '#F3F5F9', 'soft-orange': '#FFF1E8', body: '#4A5876' }, fontFamily: { sans: ['Inter', 'sans-serif'] }, borderRadius: { card: '12px' } } }, plugins: [] }

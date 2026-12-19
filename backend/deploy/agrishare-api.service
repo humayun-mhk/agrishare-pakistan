@@ -1,0 +1,26 @@
+[Unit]
+Description=AgriShare FastAPI service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=agrishare
+Group=agrishare
+WorkingDirectory=/opt/agrishare/backend
+EnvironmentFile=/etc/agrishare/agrishare.env
+ExecStartPre=/usr/bin/install -d -o agrishare -g agrishare /var/log/agrishare
+ExecStartPre=/usr/bin/install -d -o agrishare -g agrishare /opt/agrishare/backend/data/uploads
+ExecStart=/opt/agrishare/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1 --proxy-headers --forwarded-allow-ips=127.0.0.1 --no-access-log
+StandardOutput=append:/var/log/agrishare/app.log
+StandardError=append:/var/log/agrishare/app.log
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/agrishare/backend/data /opt/agrishare/backend/data/uploads /var/log/agrishare
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

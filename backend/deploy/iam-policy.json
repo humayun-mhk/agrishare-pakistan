@@ -1,0 +1,29 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AgriShareDynamoDBOnly",
+      "Effect": "Allow",
+      "Action": ["dynamodb:DescribeTable", "dynamodb:GetItem", "dynamodb:PutItem", "dynamodb:DeleteItem", "dynamodb:Query", "dynamodb:Scan", "dynamodb:TransactWriteItems"],
+      "Resource": ["arn:aws:dynamodb:${REGION}:${ACCOUNT_ID}:table/agrishare-*", "arn:aws:dynamodb:${REGION}:${ACCOUNT_ID}:table/agrishare-*/index/*"]
+    },
+    {
+      "Sid": "PrivateEquipmentImages",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject"],
+      "Resource": "arn:aws:s3:::${IMAGE_BUCKET}/equipment/*"
+    },
+    {
+      "Sid": "AgriShareNotifications",
+      "Effect": "Allow",
+      "Action": ["sns:Publish"],
+      "Resource": "arn:aws:sns:${REGION}:${ACCOUNT_ID}:endpoint/*"
+    },
+    {
+      "Sid": "CloudWatchLogDelivery",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogStream", "logs:PutLogEvents", "logs:DescribeLogStreams"],
+      "Resource": "arn:aws:logs:${REGION}:${ACCOUNT_ID}:log-group:/agrishare/*:log-stream:*"
+    }
+  ]
+}

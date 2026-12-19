@@ -1,0 +1,1 @@
+export default function FormInput({ label, id, as = 'input', error, className = '', ...props }) { const Element = as; return <label className={'form-field ' + className} htmlFor={id}><span>{label}</span><Element id={id} aria-invalid={Boolean(error)} {...props}/>{error && <small className="field-error">{error}</small>}</label> }
