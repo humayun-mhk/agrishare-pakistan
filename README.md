@@ -11,7 +11,7 @@ An agricultural equipment rental marketplace connecting farmers with machinery o
   <img alt="Vite 6" src="https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white">
   <img alt="FastAPI" src="https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white">
   <img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white">
-  <img alt="Phase 2 local development" src="https://img.shields.io/badge/status-local%20development-orange">
+  <img alt="Live on AWS" src="https://img.shields.io/badge/status-live%20on%20AWS-green">
 </p>
 
 [Features](#features) · [Architecture](#architecture) · [Run locally](#run-locally) · [Testing](#testing) · [Documentation](#documentation)
@@ -26,7 +26,31 @@ Farmers often need tractors, harvesters, pumps and other machinery for only part
 
 This repository contains a responsive React marketplace and a FastAPI backend. Development defaults to a local JSON data store. A DynamoDB adapter, local DynamoDB setup, S3 image storage, and AWS deployment assets are included for continued development.
 
-> **Deployment status:** AgriShare is not deployed to AWS. The cloud templates and deployment instructions are preparation assets; no AWS resources or public application URL have been created.
+> **Deployment status:** AgriShare is live on AWS at https://d3481yav5clerh.cloudfront.net
+> (Amazon CloudFront edge with HTTPS in front of an EC2 instance running Nginx and the
+> FastAPI backend, Amazon DynamoDB for data, a private Amazon S3 bucket for images, an IAM
+> instance role, Amazon CloudWatch logs/metrics and an Amazon SNS topic, in a dedicated VPC
+> in us-east-1 with no SSH open).
+
+## Locations and demo owner accounts
+
+Equipment is listed in five locations: **Mardan, Swabi, Katlang, Peshawar and Buner**.
+Four seeded owner accounts each list the full eight-item catalog (32 listings), every item
+with a real photo of that item from `public/assets/equipment/`:
+
+| Owner | Email | City |
+| --- | --- | --- |
+| Ahmed Khan | ahmed.khan@agrishare.pk | Mardan |
+| Bilal Ahmad | bilal.ahmad@agrishare.pk | Swabi |
+| Usman Ali | usman.ali@agrishare.pk | Peshawar |
+| Hamza Khan | hamza.khan@agrishare.pk | Buner |
+
+The shared account password is shared separately and is never committed to this repository.
+Seed or refresh the accounts and listings (idempotent, safe to re-run) with:
+
+```
+SEED_DEMO_PASSWORD='<password>' python backend/scripts/seed_accounts.py
+```
 
 ## Features
 

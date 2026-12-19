@@ -4,7 +4,7 @@ from uuid import uuid4
 from fastapi import APIRouter, Depends, HTTPException, Query
 from ..dependencies import repo
 from ..schemas import BookingIn, StatusIn
-from ..security import current_user, require_role
+from ..security import current_user, optional_current_user, require_role
 from ..services import notify_users
 
 router = APIRouter(tags=["Bookings"])
@@ -40,7 +40,9 @@ def create_booking(body: BookingIn, farmer=Depends(require_role("farmer"))):
     return {"booking": booking}
 
 @router.get("/bookings")
-def list_bookings(status: str | None = None, limit: int = Query(default=50, ge=1, le=100), cursor: int = Query(default=0, ge=0), user=Depends(current_user)):
+def list_bookings(status: str | None = None, limit: int = Query(default=50, ge=1, le=100), cursor: int = Query(default=0, ge=0), user=Depends(optional_current_user)):
+    if user is None:
+        return {"items": [], "nextCursor": None}
     rows = [b for b in repo().list("bookings") if b.get("farmerId") == user["id"] or b.get("ownerId") == user["id"]]
     if status: rows = [b for b in rows if b.get("status") == status]
     rows.sort(key=lambda b: b.get("createdAt", ""), reverse=True); page = rows[cursor:cursor+limit]

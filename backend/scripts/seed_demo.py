@@ -20,7 +20,7 @@ def main():
         db.put("users", user["id"], user, if_absent=True); users.append(user); print(f"created: {email}")
     owner = next(x for x in users if x["role"] == "owner")
     if not any(x.get("ownerId") == owner["id"] for x in db.list("equipment")):
-        item={"id":"eqp_"+uuid4().hex,"ownerId":owner["id"],"name":"Massey Ferguson 385 Tractor","category":"Tractors","brand":"Massey Ferguson","model":"385","description":"Seed listing for local development and API testing.","condition":"Good","city":"Mardan","dailyPricePkr":12000,"availableFrom":None,"availableTo":None,"availabilityStatus":"available","imageUrls":[],"specifications":{"Power":"85 HP"},"ratingAverage":0,"reviewCount":0,"listingStatus":"active","createdAt":now,"updatedAt":now}
+        item={"id":"eqp_"+uuid4().hex,"ownerId":owner["id"],"name":"Massey Ferguson 385 Tractor","category":"Tractors","brand":"Massey Ferguson","model":"385","description":"Seed listing for local development and API testing.","condition":"Good","city":"Mardan","dailyPricePkr":18000,"availableFrom":None,"availableTo":None,"availabilityStatus":"available","imageUrls":["/assets/equipment/mf385-tractor.svg"],"specifications":{"Power":"85 HP"},"ratingAverage":0,"reviewCount":0,"listingStatus":"active","createdAt":now,"updatedAt":now}
         db.put("equipment",item["id"],item,if_absent=True);print("created: sample tractor")
 
 if __name__ == "__main__": main()

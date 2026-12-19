@@ -54,6 +54,13 @@ async def current_user(credentials: HTTPAuthorizationCredentials | None = Depend
     return user
 
 
+async def optional_current_user(credentials: HTTPAuthorizationCredentials | None = Depends(bearer)) -> dict | None:
+    """Return the signed-in user, or None for anonymous visitors (invalid tokens still fail)."""
+    if credentials is None:
+        return None
+    return await current_user(credentials)
+
+
 def require_role(*roles):
     async def dependency(user=Depends(current_user)):
         if user.get("role") not in roles:

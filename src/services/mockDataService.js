@@ -21,7 +21,7 @@ function write(key, value) { localStorage.setItem(key, JSON.stringify(value)); w
 function demoUsers() {
   return [
     { id: 'farmer-demo', pk:'USER#farmer-demo', sk:'PROFILE', name: 'Amina Khan', email: 'farmer@agrishare.pk', phone: '0300 1234567', role: 'farmer', city: 'Mardan' },
-    { id: 'owner-demo', pk:'USER#owner-demo', sk:'PROFILE', name: 'Muhammad Aslam', email: 'owner@agrishare.pk', phone: '0301 7654321', role: 'owner', city: 'Katlang, Mardan' },
+    { id: 'owner-demo', pk:'USER#owner-demo', sk:'PROFILE', name: 'Muhammad Aslam', email: 'owner@agrishare.pk', phone: '0301 7654321', role: 'owner', city: 'Katlang' },
   ]
 }
 export const api = {
