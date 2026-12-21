@@ -7,7 +7,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.middleware.cors import CORSMiddleware
 from .config import settings
-from .routers import auth, equipment, bookings, commerce, chat
+from .routers import auth, equipment, bookings, commerce, chat, needs
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
 logger = logging.getLogger("agrishare.api")
@@ -45,5 +45,5 @@ async def unexpected_error(request: Request, exc: Exception):
 @app.get("/health", tags=["Health"])
 def health(): return {"status": "ok", "service": "agrishare-api"}
 
-for router in (auth.router, equipment.router, bookings.router, commerce.router, chat.router):
+for router in (auth.router, equipment.router, bookings.router, commerce.router, chat.router, needs.router):
     app.include_router(router, prefix="/api/v1")

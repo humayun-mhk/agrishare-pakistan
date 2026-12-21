@@ -5,7 +5,7 @@ import Brand from './Brand.jsx'
 import Button from './Button.jsx'
 import { useAuth } from '../hooks/AuthContext.jsx'
 import NotificationBell from './NotificationBell.jsx'
-const links = [['Explore Equipment', '/explore'], ['How It Works', '/how-it-works'], ['About', '/about'], ['Contact', '/contact']]
+const links = [['Explore Equipment', '/explore'], ['Farmer Needs', '/needs'], ['How It Works', '/how-it-works'], ['About', '/about'], ['Contact', '/contact']]
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const { user } = useAuth()

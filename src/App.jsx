@@ -4,6 +4,7 @@ import Layout from './layouts/Layout.jsx'
 import DashboardLayout from './layouts/DashboardLayout.jsx'
 import HomePage from './pages/HomePage.jsx'
 import ExplorePage from './pages/ExplorePage.jsx'
+import NeedsPage from './pages/NeedsPage.jsx'
 import EquipmentDetailPage from './pages/EquipmentDetailPage.jsx'
 import InfoPage from './pages/InfoPage.jsx'
 import AccountPage from './pages/AccountPage.jsx'
@@ -19,7 +20,7 @@ function WorkspaceRedirect(){const{user,ready}=useAuth();if(!ready)return null;r
 function ListingEntry(){const{user,ready}=useAuth();if(!ready)return null;return <Navigate to={user?.role==='owner'?'/owner/equipment/new':'/register?role=owner'} replace/>}
 export default function App(){
  return <><ScrollToTop/><Routes><Route element={<Layout/>}>
-  <Route path="/" element={<HomePage/>}/><Route path="/explore" element={<ExplorePage/>}/><Route path="/equipment/:id" element={<EquipmentDetailPage/>}/>
+  <Route path="/" element={<HomePage/>}/><Route path="/explore" element={<ExplorePage/>}/><Route path="/needs" element={<NeedsPage/>}/><Route path="/equipment/:id" element={<EquipmentDetailPage/>}/>
   <Route path="/how-it-works" element={<InfoPage type="how"/>}/><Route path="/about" element={<InfoPage type="about"/>}/><Route path="/contact" element={<InfoPage type="contact"/>}/><Route path="/privacy" element={<InfoPage type="privacy"/>}/><Route path="/terms" element={<InfoPage type="terms"/>}/>
   <Route path="/login" element={<AccountPage/>}/><Route path="/register" element={<AccountPage mode="register"/>}/><Route path="/forgot-password" element={<AccountPage mode="forgot"/>}/>
   <Route path="/dashboard" element={<RequireAuth><WorkspaceRedirect/></RequireAuth>}/>

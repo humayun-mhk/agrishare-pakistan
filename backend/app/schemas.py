@@ -90,3 +90,16 @@ class MessageIn(BaseModel):
 class ReadIn(BaseModel):
     read: bool = True
 
+
+class NeedIn(BaseModel):
+    title: str = Field(min_length=3, max_length=140)
+    itemNeeded: str = Field(min_length=2, max_length=120)
+    city: Literal["Mardan", "Swabi", "Katlang", "Peshawar", "Buner"]
+    description: str = Field(min_length=10, max_length=2000)
+    neededFrom: date | None = None
+    durationDays: int = Field(default=1, ge=1, le=365)
+    budgetPkr: int | None = Field(default=None, gt=0, le=10000000)
+
+class NeedResponseIn(BaseModel):
+    message: str = Field(min_length=2, max_length=1000)
+    offeredPricePkr: int | None = Field(default=None, gt=0, le=10000000)

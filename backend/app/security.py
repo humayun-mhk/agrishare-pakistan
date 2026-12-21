@@ -55,10 +55,18 @@ async def current_user(credentials: HTTPAuthorizationCredentials | None = Depend
 
 
 async def optional_current_user(credentials: HTTPAuthorizationCredentials | None = Depends(bearer)) -> dict | None:
-    """Return the signed-in user, or None for anonymous visitors (invalid tokens still fail)."""
+    """Return the signed-in user, or None for anonymous visitors.
+
+    An invalid or expired token is ignored here so public pages keep working
+    for a visitor whose stored session has gone stale; endpoints that require
+    authentication still use current_user and reject such tokens.
+    """
     if credentials is None:
         return None
-    return await current_user(credentials)
+    try:
+        return await current_user(credentials)
+    except HTTPException:
+        return None
 
 
 def require_role(*roles):

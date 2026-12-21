@@ -14,6 +14,7 @@ TABLES = {
     "payments": [("BookingCreatedIndex", "bookingId", "createdAt")],
     "reviews": [("EquipmentCreatedIndex", "equipmentId", "createdAt"), ("FarmerBookingIndex", "farmerId", "bookingId")],
     "notifications": [("UserCreatedIndex", "userId", "createdAt")],
+    "needs": [("FarmerCreatedIndex", "farmerId", "createdAt"), ("CityCreatedIndex", "city", "createdAt")],
 }
 
 def main():

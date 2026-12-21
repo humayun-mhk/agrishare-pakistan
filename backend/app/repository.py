@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 from .config import settings
 
-TABLES = ("users", "equipment", "bookings", "reservations", "favorites", "conversations", "messages", "payments", "reviews", "notifications")
+TABLES = ("users", "equipment", "bookings", "reservations", "favorites", "conversations", "messages", "payments", "reviews", "notifications", "needs")
 
 def _dynamo_safe(value):
     if isinstance(value, float): return Decimal(str(value))

@@ -17,8 +17,8 @@ def public_equipment(item):
 def list_equipment(q: str | None = None, category: str | None = None, city: str | None = None,
                    minPricePkr: int | None = Query(default=None, ge=0), maxPricePkr: int | None = Query(default=None, ge=0),
                    startDate: date | None = None, endDate: date | None = None, sort: str = "newest",
-                   limit: int = Query(default=25, ge=1, le=100), cursor: int = Query(default=0, ge=0)):
-    items = [x for x in repo().list("equipment") if not x.get("archived") and x.get("availabilityStatus") != "deleted"]
+                   limit: int = Query(default=100, ge=1, le=100), cursor: int = Query(default=0, ge=0)):
+    items = [x for x in repo().list("equipment") if not x.get("archived") and x.get("listingStatus") not in {"archived", "deleted"} and x.get("availabilityStatus") != "deleted"]
     if q:
         needle = q.casefold(); items = [x for x in items if needle in " ".join(str(x.get(k, "")) for k in ("name", "brand", "model", "description", "city", "category")).casefold()]
     if category: items = [x for x in items if x.get("category", "").casefold() == category.casefold()]
@@ -74,7 +74,7 @@ def delete_equipment(equipment_id: str, user=Depends(require_role("owner"))):
     if item["ownerId"] != user["id"]: raise HTTPException(403, "You do not own this listing")
     if any(b.get("equipmentId") == equipment_id and b.get("status") in {"approved", "confirmed", "in_progress"} for b in repo().list("bookings")):
         raise HTTPException(409, "Active bookings prevent deletion")
-    item.update({"listingStatus": "archived", "updatedAt": datetime.now(timezone.utc).isoformat()}); repo().put("equipment", equipment_id, item)
+    item.update({"listingStatus": "archived", "archived": True, "updatedAt": datetime.now(timezone.utc).isoformat()}); repo().put("equipment", equipment_id, item)
 
 @router.get("/users/me/favorites")
 def list_favorites(user=Depends(current_user)):

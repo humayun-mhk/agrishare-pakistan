@@ -89,3 +89,21 @@ def test_cash_pickup_and_repository_persistence(tmp_path):
     assert paid.status_code == 200 and paid.json()['payment']['status'] == 'paid'
     file_path = tmp_path / 'agrishare.json'; disk = JsonRepository(str(file_path)); disk.put('users', 'persisted', {'id':'persisted','name':'Stored'})
     assert JsonRepository(str(file_path)).get('users', 'persisted')['name'] == 'Stored'
+
+
+def test_farmer_needs_post_list_respond_delete():
+    set_repository(MemoryRepository()); client = TestClient(app)
+    farmer, farmer_auth = register(client, 'need-farmer@example.pk', 'farmer')
+    owner, owner_auth = register(client, 'need-owner@example.pk', 'owner')
+    assert client.post('/api/v1/needs', json={'title':'Need tractor','itemNeeded':'MF 385','city':'Mardan','description':'Need tractor for ploughing 10 acres.'}).status_code == 401
+    created = client.post('/api/v1/needs', headers=farmer_auth, json={'title':'Need tractor for ploughing','itemNeeded':'Massey Ferguson 385 Tractor','city':'Katlang','description':'Need tractor for ploughing 10 acres this week.','durationDays':3,'budgetPkr':30000})
+    assert created.status_code == 201, created.text
+    need = created.json()['item']
+    assert client.get('/api/v1/needs', params={'city':'Katlang'}).json()['items'][0]['id'] == need['id']
+    assert client.get('/api/v1/needs', params={'city':'Buner'}).json()['items'] == []
+    assert client.post(f"/api/v1/needs/{need['id']}/responses", headers=farmer_auth, json={'message':'Mine'}).status_code == 403
+    responded = client.post(f"/api/v1/needs/{need['id']}/responses", headers=owner_auth, json={'message':'I can provide MF385 with operator.','offeredPricePkr':28000})
+    assert responded.status_code == 201 and len(responded.json()['item']['responses']) == 1
+    assert client.delete(f"/api/v1/needs/{need['id']}", headers=owner_auth).status_code == 403
+    assert client.delete(f"/api/v1/needs/{need['id']}", headers=farmer_auth).status_code == 204
+    assert client.get('/api/v1/needs').json()['items'] == []
